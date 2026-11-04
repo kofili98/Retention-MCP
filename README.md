@@ -1,6 +1,7 @@
 # Reproducible Retention Analysis: MCP + Agent Pipeline
 
 An open, deterministic cohort retention and inferred churn pipeline built on real public transaction data, exposed via a read-only **Model Context Protocol (MCP)** server and automated **reproducible retention reporting agent** (which operates as a static benchmark report on the historical UCI dataset and only functions as a recurring weekly monitor when connected to a live Shopify store).
+
 ## 1. Problem Statement & Core Claim
 Retention analyses frequently fail basic reproducibility checks because churn definitions are implicit, data cleaning happens ad-hoc in spreadsheets, or relative dates (`NOW()`) cause historical numbers to drift.
 
@@ -38,11 +39,11 @@ Rather than silently dropping malformed rows, `analysis/health.py` classifies ev
 > **Why Ledger Counts Differ from Marginal Rule Counts:** `reconciliation.exclusions_by_rule` evaluates rules 1–5 sequentially in a single `CASE WHEN` waterfall so every excluded row is counted exactly once (`1,067,371 - 290,794 = 776,577` clean rows). In `health_report.json`, `rules[].raw_failing_count` reports the independent marginal count of raw rows matching each defect condition prior to earlier waterfall exclusions (with note: Rule 3, 4, and 5 marginal queries in `health.py` do not filter `customer_id IS NOT NULL`, so rows failing multiple rules appear in each rule's marginal count).
 
 ## 5. Pre-Registered Metric Definitions & Sensitivity Context
-Full equations live in [`docs/METRICS.md`](docs/METRICS.md):
+Full equations live in [docs/METRICS.md](https://www.google.com/search?q=docs/METRICS.md):
 - **Anchor Timestamp (`T_MAX`):** `2011-12-09` (`MAX(invoice_date)`), preventing clock drift.
 - **Non-Monotonic Cohort Retention:** Share of a cohort active in month $C_0 + n$. Because customers can skip a month and return later, retention curves are non-monotonic.
-- **Inferred Churn & Right-Censoring:** Evaluated across $T \in \{60, 90, 120, 180\}$ days plus the empirical 75th percentile of inter-purchase gaps. Customers acquired within $T$ days of `T_MAX` are flagged as **right-censored** and excluded from the denominator.
-- **At-Risk Customers:** Repeat customers ($\ge 3$ active purchase days) whose days since last purchase exceeds $\max(1.5 \times \text{median\_gap}, \text{median\_gap} + 14)$.
+- **Inferred Churn & Right-Censoring:** Evaluated across $T \in \lbrace 60, 90, 120, 180 \rbrace$ days plus the empirical 75th percentile of inter-purchase gaps. Customers acquired within $T$ days of `T_MAX` are flagged as **right-censored** and excluded from the denominator.
+- **At-Risk Customers:** Repeat customers ($\ge 3$ active purchase days) whose days since last purchase exceeds $\max(1.5 \times \text{median-gap}, \text{median-gap} + 14)$.
 
 ## 6. Shopify Subscription Layer Learnings
 - Built against the post-January 2026 **Shopify Dev Dashboard** OAuth Client Credentials flow (`shopify/client.py`).
@@ -65,3 +66,4 @@ cd reproducible-retention-mcp
 pip install -e .
 make reproduce
 make report
+```
