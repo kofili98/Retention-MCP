@@ -1,0 +1,41 @@
+{
+    "description": "Allow-list for the deterministic claim coverage checker. Sentences/lines matching these patterns are exempt from requiring an extracted numeric/statistical claim.",
+    "ignore_sections": [
+        "### Cryptographic Run Manifest Stamp"
+    ],
+    "ignore_line_regexes": [
+        "^#+\\s+",
+        "^---+$",
+        "^```",
+        "^\\|[-:\\s|]+\\|$",
+        "^\\|\\s*Priority\\s*\\|",
+        "^\\|\\s*Threshold\\s*\\|",
+        "^\\s*-\\s*\\*\\*(Proposed Experiment|Hypothesis|Target Population|Primary Metric|Caveat):\\*\\*"
+    ],
+    "allowed_unclaimed_tokens": [
+        "2011-12-09",
+        "2009-12-01",
+        "2009-12",
+        "2010-12",
+        "2011-12",
+        "1_EXACT_DUPLICATE",
+        "2_MISSING_CUSTOMER_ID",
+        "3_CANCELLATION_INVOICE",
+        "4_NON_PRODUCT_STOCK_CODE",
+        "5_INVALID_QTY_OR_PRICE",
+        "0_VALID_ANALYSIS_ROW",
+        "SHOPIFY_01_ORPHAN_SELLING_PLAN_ORDER",
+        "SHOPIFY_02_ACTIVE_MISSING_NEXT_BILLING",
+        "95% CI",
+        "1.5x",
+        "14d",
+        ">= 3",
+        "50/50",
+        "30-day",
+        "30 days",
+        "90-Day",
+        "75th percentile",
+        "p75",
+        "p50"
+    ]
+}
